@@ -12,9 +12,10 @@
 ## Chức năng
 
 - Thêm, sửa, xóa công việc, hỏi lại trước khi xóa.
-- Đánh dấu hoàn thành, thanh tiến độ cho biết đã xong bao nhiêu việc.
+- Đánh dấu hoàn thành. Thẻ tiến độ cho biết còn bao nhiêu việc, mỗi việc là một đoạn trên thanh.
 - Lọc theo tất cả, đang làm, đã xong.
 - Tìm công việc, gõ không dấu vẫn tìm được.
+- Chuyển nền sáng hoặc tối. Lần đầu mở theo cài đặt của máy.
 - Báo lỗi khi tên công việc để trống hoặc chỉ có khoảng trắng.
 
 ## Cơ sở dữ liệu
@@ -32,18 +33,22 @@ Giá trị người dùng nhập được truyền vào câu lệnh SQL qua dấ
 
 ## Công nghệ
 
-React Native, Expo SDK 58, `expo-sqlite`, React Hooks, `FlatList`, `Modal`.
+React Native, Expo SDK 58, `expo-sqlite`, React Hooks, `FlatList`, `Modal`, `Animated`, `Context`. Phông chữ Bricolage Grotesque và Be Vietnam Pro từ Google Fonts.
 
 ## Cấu trúc
 
 ```text
-App.js                      Màn hình chính
-src/theme.js                Màu sắc và giới hạn ký tự
-src/db/tasksDb.js           Tạo bảng và các câu lệnh SQL
-src/components/TaskRow.js   Một dòng công việc
-src/components/SearchBox.js Ô tìm kiếm
-src/components/Dialog.js    Hộp thoại sửa và xóa
-metro.config.js             Cấu hình để SQLite chạy trên trình duyệt
+App.js                         Màn hình chính
+src/theme.js                   Màu sắc, phông chữ và giới hạn ký tự
+src/db/tasksDb.js              Tạo bảng và các câu lệnh SQL
+src/components/ProgressCard.js Thẻ tiến độ
+src/components/TaskRow.js      Một dòng công việc
+src/components/FilterTabs.js   Bộ lọc trạng thái
+src/components/SearchBox.js    Ô tìm kiếm
+src/components/Dialog.js       Hộp thoại sửa và xóa
+src/components/IconButton.js   Nút biểu tượng
+src/components/FadeIn.js       Hiệu ứng xuất hiện
+metro.config.js                Cấu hình để SQLite chạy trên trình duyệt
 ```
 
 ## Cách chạy
@@ -90,6 +95,10 @@ npx expo start
 ### Dữ liệu vẫn còn sau khi mở lại
 
 <img src="images/07-du-lieu-con-sau-khi-mo-lai.png" alt="Dữ liệu vẫn còn sau khi mở lại" width="300">
+
+### Nền tối
+
+<img src="images/08-nen-toi.png" alt="Nền tối" width="300">
 
 ## Kết quả kiểm thử
 
