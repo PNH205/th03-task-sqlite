@@ -101,6 +101,14 @@ npx expo start
 
 <img src="images/08-nen-toi.png" alt="Nền tối" width="300">
 
+## Chạy trên iPhone bằng Expo Go
+
+Nút bánh răng màu xanh trong ảnh là của Expo Go, không thuộc ứng dụng.
+
+### Danh sách công việc (iPhone)
+
+<img src="images/09-iphone-danh-sach.jpg" alt="Danh sách công việc trên iPhone" width="300">
+
 ## Kết quả kiểm thử
 
 Bảng dưới kiểm thử trên Expo Web, khung màn hình cỡ điện thoại 390 x 844. Ứng dụng cũng đã mở và chạy được trên iPhone (iOS 16) bằng Expo Go.
