@@ -40,6 +40,7 @@ React Native, Expo SDK 58, `expo-sqlite`, React Hooks, `FlatList`, `Modal`, `Ani
 ```text
 App.js                         Màn hình chính
 src/theme.js                   Màu sắc, phông chữ và giới hạn ký tự
+src/useAppFonts.js             Nạp phông chữ và biểu tượng, thử lại khi mạng yếu
 src/db/tasksDb.js              Tạo bảng và các câu lệnh SQL
 src/components/ProgressCard.js Thẻ tiến độ
 src/components/TaskRow.js      Một dòng công việc
@@ -64,7 +65,7 @@ npx expo start
 
 - Xem trên máy tính: nhấn phím `w` để mở bằng trình duyệt.
 - Xem trên điện thoại: cài ứng dụng Expo Go, cho điện thoại và máy tính dùng chung mạng Wi-Fi, rồi quét mã QR.
-- Nếu điện thoại không kết nối được, chạy `npx expo start --clear --tunnel`.
+- Nếu điện thoại không kết nối được, chạy `npx expo start --tunnel ngrok`.
 
 ## Hình ảnh
 
@@ -102,7 +103,7 @@ npx expo start
 
 ## Kết quả kiểm thử
 
-Kiểm thử trên Expo Web, khung màn hình cỡ điện thoại 390 x 844.
+Bảng dưới kiểm thử trên Expo Web, khung màn hình cỡ điện thoại 390 x 844. Ứng dụng cũng đã mở và chạy được trên iPhone (iOS 16) bằng Expo Go.
 
 | Trường hợp | Kết quả |
 | --- | --- |

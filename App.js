@@ -3,10 +3,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View, useColorScheme } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { useFonts } from 'expo-font';
-import { BeVietnamPro_400Regular } from '@expo-google-fonts/be-vietnam-pro/400Regular';
-import { BeVietnamPro_600SemiBold } from '@expo-google-fonts/be-vietnam-pro/600SemiBold';
-import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Dialog from './src/components/Dialog';
@@ -18,6 +14,7 @@ import SearchBox from './src/components/SearchBox';
 import TaskRow from './src/components/TaskRow';
 import { addTask, getTasks, removeTask, renameTask, setCompleted } from './src/db/tasksDb';
 import { DARK, FONT, INK, LIGHT, LIME, TITLE_MAX, ThemeProvider } from './src/theme';
+import useAppFonts from './src/useAppFonts';
 
 const FILTERS = [
   { key: 'all', label: 'Tất cả', match: () => true },
@@ -32,11 +29,7 @@ const normalize = (text) =>
 const EMPTY_ERROR = 'Vui lòng nhập tên công việc';
 
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({
-    BeVietnamPro_400Regular,
-    BeVietnamPro_600SemiBold,
-    BricolageGrotesque_800ExtraBold,
-  });
+  const fontsReady = useAppFonts();
   const systemScheme = useColorScheme();
   const [chosenDark, setChosenDark] = useState(null); // null là theo cài đặt của máy
   const theme = (chosenDark ?? systemScheme === 'dark') ? DARK : LIGHT;
@@ -90,8 +83,13 @@ export default function App() {
   const key = normalize(keyword.trim());
   const visible = all.filter((t) => filter.match(t) && normalize(t.title).includes(key));
 
-  // Phông chữ lỗi thì vẫn chạy với phông của máy
-  if (!fontsLoaded && !fontError) return null;
+  if (!fontsReady) {
+    return (
+      <View style={[styles.starting, { backgroundColor: theme.page }]}>
+        <ActivityIndicator size="large" color={theme.text} accessibilityLabel="Đang mở ứng dụng" />
+      </View>
+    );
+  }
 
   const header = (
     <View style={styles.header}>
@@ -195,6 +193,7 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  starting: { flex: 1, justifyContent: 'center' },
   app: { flex: 1, alignItems: 'center' },
   fill: { flex: 1 },
   // Trên máy tính, nội dung nằm giữa và không quá rộng
